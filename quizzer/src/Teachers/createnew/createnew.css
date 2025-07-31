@@ -1,0 +1,228 @@
+.create-quiz-container {
+  padding: 40px;
+  background-color: #fff3fd;
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  margin-left: 15%;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1d1d1d;
+  margin-bottom: 20px;
+}
+
+.form-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.form-data{
+  margin-top: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #000000;
+  
+}
+.form-group input{
+  color: black;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 10px;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff46;
+}
+input[type="checkbox"]{
+  background-color: #ffffff;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  
+  color: #000000;
+}
+.simple-checkbox input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #000;
+  background-color: white;
+  margin-right: 8px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.simple-checkbox input[type="checkbox"]:checked {
+  background-color: white;
+  border: 2px solid #000;
+  position: relative;
+}
+
+.simple-checkbox input[type="checkbox"]:checked::after {
+  content: "✔";
+  font-size: 12px;
+  color: black;
+  position: absolute;
+  top: -2px;
+  left: 2px;
+}
+
+
+.checkbox-row input {
+  margin-right: 10px;
+  color: #ffffff;
+  background-color: #ffffff;
+}
+
+.question-buttons {
+  display: flex;
+  gap: 50px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+
+}
+
+.gray-btn {
+  background-color: #e0e0e0;
+  border: none;
+  color: black;
+  padding: 12px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+.gray-btn:hover {
+  background-color: #515151;
+  color: white;
+}
+
+.save-button-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-btn {
+  background-color: #5a42f5;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background-color: #4832e0;
+}
+
+
+.question-card {
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background-color: #fafafa;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.remove-btn:hover{
+  color: rgb(215, 19, 19);
+}
+.mcq-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.save-button-container {
+  text-align: right;
+  margin-top: 20px;
+}
+.mcq-option input{
+  color: #000;
+}
+.tfi-option label{
+  color: #000000;
+  gap: 20px;
+}
+.tfi-option {
+  display: flex;
+  align-items: center;
+}
+.success-message {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.tfi-option{
+
+  gap: 200px;
+}
+.save-btn {
+  padding: 10px 20px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  width: 100%;
+  color: #000;
+}

@@ -1,0 +1,19 @@
+/* App container with flex layout */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  width: 1600px;
+  overflow-y: auto;
+  margin-left: -30px;
+}
+
+/* Sidebar is expected to be styled in sidebarT.css */
+
+/* Ensure all routes/pages have full width minus the sidebar */
+.app-layout > .content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
