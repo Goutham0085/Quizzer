@@ -1,18 +1,30 @@
 import React, { useState } from "react";
 import "./CreateNew.css";
+
 const CreateNew = () => {
   const [questions, setQuestions] = useState([]);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(""); // For error messages
 
   const [metadata, setMetadata] = useState({
     title: "",
     subject: "",
     duration: "",
     totalMarks: "",
+    numQuestions: "", // NEW: total questions allowed
     negativeMarking: false,
   });
 
   const addQuestion = (type) => {
+    if (
+      metadata.numQuestions &&
+      questions.length >= parseInt(metadata.numQuestions)
+    ) {
+      setError(`You can only add ${metadata.numQuestions} questions.`);
+      return;
+    }
+    setError("");
+
     const newQuestion = {
       id: Date.now(),
       type,
@@ -53,6 +65,20 @@ const CreateNew = () => {
   };
 
   const handleSave = async () => {
+    setError(""); // reset
+
+    if (!metadata.numQuestions) {
+      setError("Please specify the total number of questions.");
+      return;
+    }
+
+    if (questions.length !== parseInt(metadata.numQuestions)) {
+      setError(
+        `You must have exactly ${metadata.numQuestions} questions before saving.`
+      );
+      return;
+    }
+
     const quizData = {
       ...metadata,
       questions,
@@ -133,6 +159,20 @@ const CreateNew = () => {
                 value={metadata.totalMarks}
                 onChange={(e) =>
                   setMetadata({ ...metadata, totalMarks: e.target.value })
+                }
+              />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label>Number of Questions</label>
+              <input
+                type="number"
+                placeholder="Enter number of questions"
+                value={metadata.numQuestions}
+                onChange={(e) =>
+                  setMetadata({ ...metadata, numQuestions: e.target.value })
                 }
               />
             </div>
@@ -252,6 +292,8 @@ const CreateNew = () => {
               )}
             </div>
           ))}
+
+          {error && <p className="error-message">⚠ {error}</p>}
 
           <div className="save-button-container">
             <button className="save-btn" onClick={handleSave}>

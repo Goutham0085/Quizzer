@@ -15,9 +15,9 @@ function Login() {
     if (role === "Student") {
       navigate("/student/dashboard");
     } else if (role === "Teacher") {
-      navigate("/dashboard");
+      navigate("/teacher/dashboard");
     } else if (role === "Admin") {
-      navigate("/AdminDashboard"); // ✅ fixed spelling
+      navigate("/admin/dashboard");
     }
   };
 
@@ -62,7 +62,9 @@ function Login() {
             required
           />
 
-          <button type="submit" className="login-btn">Login</button>
+          <button type="submit" className="login-btn">
+            Login
+          </button>
         </form>
       </div>
     </div>
@@ -70,3 +72,4 @@ function Login() {
 }
 
 export default Login;
+  

@@ -1,21 +1,24 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom"; // ✅ ADD THIS LINE
+import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 import Sidebar from "../sidebarT/sidebarT.jsx";
 
 function Dashboard() {
   const [quizzes, setQuizzes] = useState([]);
-  const navigate = useNavigate(); // ✅ INITIALIZE NAVIGATE
+  const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("./quizzes.json")
+    fetch("/quizzes.json")
       .then((res) => res.json())
-      .then((data) => setQuizzes(data))
-      .catch((err) => console.error("Failed to load quizzes:", err));
+      .then((data) => {
+        setQuizzes(data);
+        console.log("Quizzes loaded:", data);
+      })
+      .catch((err) => console.error("Error loading quizzes:", err));
   }, []);
 
   const handleCreateQuiz = () => {
-    navigate("/createnew"); // ✅ navigate works only if useNavigate is used
+    navigate("/teacher/createnew");
   };
 
   return (
@@ -31,17 +34,21 @@ function Dashboard() {
         </div>
 
         <div className="quiz-list">
-          {quizzes.map((quiz, index) => (
-            <div className="quiz-card" key={index}>
-              <div>
-                <h3>{quiz.title}</h3>
-                <p>
-                  {quiz.subject} | {quiz.questions} Questions
-                </p>
+          {quizzes.length > 0 ? (
+            quizzes.map((quiz, index) => (
+              <div className="quiz-card" key={index}>
+                <div>
+                  <h3>{quiz.title}</h3>
+                  <p>
+                    {quiz.subject} | {quiz.questions} Questions
+                  </p>
+                </div>
+                <button className="view-btn">View Attempts</button>
               </div>
-              <button className="view-btn">View Attempts</button>
-            </div>
-          ))}
+            ))
+          ) : (
+            <p className="no-quizzes">No quizzes found.</p>
+          )}
         </div>
       </main>
     </div>

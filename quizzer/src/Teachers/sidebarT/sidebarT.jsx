@@ -1,17 +1,24 @@
 import React from "react";
 import "./sidebarT.css";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 
 export default function SidebarT() {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const isActive = (path) => location.pathname === path;
+
+  const handleLogout = () => {
+    // Clear any auth tokens if you have them
+    // localStorage.removeItem("token");
+    navigate("/login");
+  };
 
   return (
     <aside className="sidebar">
       <div className="top-section">
         <div className="logo">LOGO</div>
-        
-        
+
         <div className="profile">
           <img src="/profile.jpg" alt="Profile" className="profile-img" />
         </div>
@@ -20,32 +27,29 @@ export default function SidebarT() {
       <div className="menu-title">Teacher Portal</div>
 
       <Link
-        to="/dashboard"
-        className={`menu-item ${isActive("/dashboard") ? "active" : ""}`}
+        to="/teacher/dashboard"
+        className={`menu-item ${isActive("/teacher/dashboard") ? "active" : ""}`}
       >
         Home
       </Link>
 
       <Link
-        to="/createnew"
-        className={`menu-item ${isActive("/createnew") ? "active" : ""}`}
+        to="/teacher/createnew"
+        className={`menu-item ${isActive("/teacher/createnew") ? "active" : ""}`}
       >
         Create Quiz
       </Link>
 
       <Link
-        to="/result"
-        className={`menu-item ${isActive("/result") ? "active" : ""}`}
+        to="/teacher/result"
+        className={`menu-item ${isActive("/teacher/result") ? "active" : ""}`}
       >
         Result & Grading
       </Link>
 
-      <Link
-        to="/logout"
-        className={`menu-item ${isActive("/logout") ? "active" : ""}`}
-      >
+      <button onClick={handleLogout} className="menu-item logout-btn">
         Logout
-      </Link>
+      </button>
     </aside>
   );
 }
