@@ -9,6 +9,7 @@ import SidebarS from "./Students/components/SidebarS.jsx";
 import Dashboard from "./Teachers/dashboard/Dashboard.jsx";
 import CreateQuiz from "./Teachers/createnew/createnew.jsx";
 import Result from "./Teachers/result/result.jsx";
+import QuizResults from "./Teachers/results/QuizResults.jsx";
 
 // Admin pages
 import ManageTeachers from "./Admin/manageteacher/ManageTeachers.jsx";
@@ -20,10 +21,12 @@ import SystemLogs from "./Admin/systemlogs/SystemLogs.jsx";
 import DashboardS from "./Students/components/Dashboard";
 import QuizHistory from "./Students/components/QuizHistory.jsx";
 import ReportIssue from "./Students/components/ReportIssue.jsx";
+import QuizAttemptPage from "./Students/components/QuizAttemptPage.jsx";
 
 // Common pages
 import Login from "./Login/Login.jsx";
 import Home from "./Home/HomePage.jsx";
+import Contact from "./Contact/Contact.jsx";
 
 import "./App.css";
 
@@ -38,9 +41,9 @@ const App = () => {
     SidebarComponent = SidebarS;
   }
 
-  // Hide sidebar for login and home
+  // Hide sidebar for login, home, and contact
   const hideSidebar =
-    location.pathname === "/" || location.pathname === "/login";
+    location.pathname === "/" || location.pathname === "/login" || location.pathname === "/contact";
 
   return (
     <div className="app-layout">
@@ -51,6 +54,7 @@ const App = () => {
           {/* Public routes */}
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/contact" element={<Contact />} />
 
           {/* Redirect base teacher/admin paths to their dashboards */}
           <Route path="/teacher" element={<Navigate to="/teacher/dashboard" />} />
@@ -60,11 +64,13 @@ const App = () => {
           <Route path="/student/dashboard" element={<DashboardS />} />
           <Route path="/student/history" element={<QuizHistory />} />
           <Route path="/student/report-issue" element={<ReportIssue />} />
+          <Route path="/attempt/:quizId" element={<QuizAttemptPage />} />
 
           {/* Teacher routes */}
           <Route path="/teacher/dashboard" element={<Dashboard />} />
           <Route path="/teacher/createnew" element={<CreateQuiz />} />
           <Route path="/teacher/result" element={<Result />} />
+          <Route path="/teacher/results/:quizId" element={<QuizResults />} />
 
           {/* Admin routes */}
           <Route path="/admin/teachers" element={<ManageTeachers />} />

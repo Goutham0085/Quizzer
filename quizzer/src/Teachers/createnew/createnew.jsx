@@ -80,15 +80,28 @@ const CreateNew = () => {
     }
 
     const quizData = {
-      ...metadata,
-      questions,
+      title: metadata.title,
+      subject: metadata.subject,
+      description: '',
+      timeLimit: parseInt(metadata.duration || '0'),
+      totalQuestions: parseInt(metadata.numQuestions || String(questions.length)),
+      createdBy: localStorage.getItem('userId') || 'teacher1',
+      status: 'active',
+      questions: questions.map((q) => ({
+        text: q.text,
+        type: q.type === 'mcq' ? 'multiple-choice' : q.type,
+        options: q.type === 'mcq' ? q.options : (q.type === 'truefalse' ? ['True', 'False'] : []),
+        correctAnswerIndex: q.type === 'mcq' ? q.answer ?? null : 
+                           q.type === 'truefalse' ? (q.answer === true ? 0 : q.answer === false ? 1 : null) : null,
+      })),
     };
 
     try {
-      const response = await fetch("http://localhost:5000/api/save-quiz", {
+      const response = await fetch("http://localhost:8080/api/quizzes", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: "Basic " + btoa("teacher1:teach123"),
         },
         body: JSON.stringify(quizData),
       });

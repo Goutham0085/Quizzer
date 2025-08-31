@@ -1,0 +1,16 @@
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\config\SecurityConfig.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\controller\AuthController.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\controller\QuizController.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\dto\QuizDtos.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\dto\UserDtos.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\model\Question.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\model\Quiz.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\model\QuizAttempt.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\model\User.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\QuizzerBackendApplication.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\repository\QuestionRepository.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\repository\QuizAttemptRepository.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\repository\QuizRepository.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\repository\UserRepository.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\service\QuizService.java
+C:\Users\gouth\Desktop\Quizzer\backend\quizzer-backend\src\main\java\com\quizzer\service\UserService.java

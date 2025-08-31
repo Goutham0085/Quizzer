@@ -8,16 +8,43 @@ function Login() {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log({ role, email, password });
+    
+    try {
+      const response = await fetch("http://localhost:8080/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+          role: role.toUpperCase()
+        }),
+      });
 
-    if (role === "Student") {
-      navigate("/student/dashboard");
-    } else if (role === "Teacher") {
-      navigate("/teacher/dashboard");
-    } else if (role === "Admin") {
-      navigate("/admin/dashboard");
+      if (response.ok) {
+        const userData = await response.json();
+        // Store user data in localStorage
+        localStorage.setItem("user", JSON.stringify(userData));
+        localStorage.setItem("userRole", userData.role);
+        localStorage.setItem("userId", userData.id);
+        
+        // Navigate based on role
+        if (role === "Student") {
+          navigate("/student/dashboard");
+        } else if (role === "Teacher") {
+          navigate("/teacher/dashboard");
+        } else if (role === "Admin") {
+          navigate("/admin/dashboard");
+        }
+      } else {
+        alert("Invalid credentials. Please try again.");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Login failed. Please check your connection and try again.");
     }
   };
 

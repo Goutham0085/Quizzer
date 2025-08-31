@@ -8,20 +8,24 @@ export default function ResultsPage() {
   const [attemptsMap, setAttemptsMap] = useState({});
 
   useEffect(() => {
-    fetch("/quizzes.json")
+    fetch("http://localhost:8080/api/quizzes")
       .then((res) => res.json())
       .then((data) => {
         setQuizzes(data);
-
-        // Simulate attempts for all quizzes
-        const simulatedAttempts = {};
-        data.forEach((quiz) => {
-          simulatedAttempts[quiz.id] = [
-            { student: "John Doe", score: "8 / 10", status: "Graded" },
-            { student: "Jane Smith", score: "—", status: "Pending" },
-          ];
-        });
-        setAttemptsMap(simulatedAttempts);
+        const loadAttempts = async () => {
+          const map = {};
+          for (const quiz of data) {
+            const res = await fetch(`http://localhost:8080/api/quizzes/${quiz.id}/attempts`);
+            const attempts = await res.json();
+            map[quiz.id] = attempts.map((a) => ({
+              student: a.studentId,
+              score: `${a.score} / 100`,
+              status: "Graded",
+            }));
+          }
+          setAttemptsMap(map);
+        };
+        loadAttempts();
       });
   }, []);
 
@@ -52,7 +56,7 @@ export default function ResultsPage() {
               <div>
                 <h3>{quiz.title}</h3>
                 <p>
-                  {quiz.subject} | {quiz.questions} Questions
+                  {quiz.subject} | {quiz.totalQuestions} Questions
                 </p>
               </div>
               <button
